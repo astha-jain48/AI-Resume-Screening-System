@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Talent Pool - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><h2>🤖 ResumeAI</h2></div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/screening">Screening</a></li>
+                <li><a href="/insights">Insights</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/job-builder">JD Builder</a></li>
+                <li><a href="/candidate-pool">Talent Pool</a></li>
+                <li><a href="/parser">Parser</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="/settings" class="nav-btn">Settings</a>
+                <a href="/logout" class="nav-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <h1>Talent Pool</h1>
+        <p>Review your latest screened candidates and keep the best resumes in one place.</p>
+
+        {% if history %}
+        <div class="candidate-list">
+            {% for item in history %}
+            <div class="dashboard-card">
+                <div class="candidate-meta">
+                    <h3>{{ item.jd_title }}</h3>
+                    <span>{{ item.timestamp }}</span>
+                </div>
+                <p><strong>Category:</strong> {{ item.category }}</p>
+                <p><strong>Score:</strong> {{ item.score }}%</p>
+                <p><strong>Matched Skills:</strong> {{ item.matched_skills|join(', ') or 'None' }}</p>
+                <p><strong>Missing Skills:</strong> {{ item.missing_skills|join(', ') or 'None' }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="dashboard-card">
+            <h3>No candidates in the pool yet</h3>
+            <p>Run your first screening to build the talent pool.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

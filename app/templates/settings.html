@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2>🤖 ResumeAI</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="/dashboard">Dashboard</a></li>
+            <li><a href="/screening">Screening</a></li>
+            <li><a href="/insights">Insights</a></li>
+            <li><a href="/reports">Reports</a></li>
+            <li><a href="/job-builder">JD Builder</a></li>
+            <li><a href="/candidate-pool">Talent Pool</a></li>
+            <li><a href="/parser">Parser</a></li>
+            <li><a href="/logout">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Settings Section -->
+<section class="settings-section">
+    <div class="settings-container">
+        <!-- Sidebar -->
+        <aside class="settings-sidebar">
+            <div class="settings-menu">
+                <button class="settings-menu-item active" data-tab="profile">
+                    👤 Profile
+                </button>
+                <button class="settings-menu-item" data-tab="account">
+                    🔐 Account
+                </button>
+                <button class="settings-menu-item" data-tab="preferences">
+                    ⚙️ Preferences
+                </button>
+                <button class="settings-menu-item" data-tab="notifications">
+                    🔔 Notifications
+                </button>
+                <button class="settings-menu-item" data-tab="billing">
+                    💳 Billing
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="settings-content">
+            <!-- Profile Tab -->
+            <div class="settings-tab active" id="profile-tab">
+                <h2>👤 Profile Settings</h2>
+                <form class="settings-form">
+                    <div class="settings-group">
+                        <label for="full-name">Full Name</label>
+                        <input type="text" id="full-name" placeholder="John Doe" value="John Doe">
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" value="john@example.com">
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="company">Company Name</label>
+                        <input type="text" id="company" placeholder="Your Company" value="Tech Corp">
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" placeholder="+1 (555) 123-4567">
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="bio">Bio</label>
+                        <textarea id="bio" placeholder="Tell us about yourself..."></textarea>
+                    </div>
+
+                    <button type="submit" class="save-btn">💾 Save Changes</button>
+                </form>
+            </div>
+
+            <!-- Account Tab -->
+            <div class="settings-tab" id="account-tab">
+                <h2>🔐 Account Security</h2>
+                <form class="settings-form">
+                    <div class="settings-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" placeholder="Enter current password">
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" placeholder="Enter new password">
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="confirm-new-password">Confirm New Password</label>
+                        <input type="password" id="confirm-new-password" placeholder="Confirm new password">
+                    </div>
+
+                    <button type="submit" class="save-btn">🔄 Change Password</button>
+                </form>
+
+                <div class="settings-card danger">
+                    <h3>⚠️ Delete Account</h3>
+                    <p>Permanently delete your account and all associated data. This action cannot be undone.</p>
+                    <button class="delete-btn">🗑️ Delete Account</button>
+                </div>
+            </div>
+
+            <!-- Preferences Tab -->
+            <div class="settings-tab" id="preferences-tab">
+                <h2>⚙️ Preferences</h2>
+                <form class="settings-form">
+                    <div class="settings-group checkbox-group">
+                        <label for="theme">Theme</label>
+                        <select id="theme">
+                            <option>Dark Mode (Current)</option>
+                            <option>Light Mode</option>
+                            <option>Auto (System)</option>
+                        </select>
+                    </div>
+
+                    <div class="settings-group checkbox-group">
+                        <input type="checkbox" id="auto-save" checked>
+                        <label for="auto-save">Auto-save screening results</label>
+                    </div>
+
+                    <div class="settings-group checkbox-group">
+                        <input type="checkbox" id="show-tips" checked>
+                        <label for="show-tips">Show usage tips</label>
+                    </div>
+
+                    <div class="settings-group checkbox-group">
+                        <input type="checkbox" id="keyboard-shortcuts">
+                        <label for="keyboard-shortcuts">Enable keyboard shortcuts</label>
+                    </div>
+
+                    <div class="settings-group">
+                        <label for="language">Language</label>
+                        <select id="language">
+                            <option>English</option>
+                            <option>Spanish</option>
+                            <option>French</option>
+                            <option>German</option>
+                            <option>Hindi</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="save-btn">💾 Save Preferences</button>
+                </form>
+            </div>
+
+            <!-- Notifications Tab -->
+            <div class="settings-tab" id="notifications-tab">
+                <h2>🔔 Notification Settings</h2>
+                <form class="settings-form">
+                    <div class="settings-card">
+                        <h3>Email Notifications</h3>
+                        <div class="settings-group checkbox-group">
+                            <input type="checkbox" id="email-screening" checked>
+                            <label for="email-screening">Get notified when screening completes</label>
+                        </div>
+
+                        <div class="settings-group checkbox-group">
+                            <input type="checkbox" id="email-updates" checked>
+                            <label for="email-updates">Receive feature updates</label>
+                        </div>
+
+                        <div class="settings-group checkbox-group">
+                            <input type="checkbox" id="email-weekly">
+                            <label for="email-weekly">Weekly usage report</label>
+                        </div>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3>In-App Notifications</h3>
+                        <div class="settings-group checkbox-group">
+                            <input type="checkbox" id="app-alerts" checked>
+                            <label for="app-alerts">Show in-app alerts</label>
+                        </div>
+
+                        <div class="settings-group checkbox-group">
+                            <input type="checkbox" id="app-sounds">
+                            <label for="app-sounds">Sound notifications</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="save-btn">💾 Save Settings</button>
+                </form>
+            </div>
+
+            <!-- Billing Tab -->
+            <div class="settings-tab" id="billing-tab">
+                <h2>💳 Billing & Subscription</h2>
+                <div class="billing-card">
+                    <div class="billing-header">
+                        <h3>Current Plan</h3>
+                        <span class="plan-badge">Professional</span>
+                    </div>
+                    <div class="billing-details">
+                        <p><strong>Price:</strong> $29/month</p>
+                        <p><strong>Renewal Date:</strong> June 4, 2026</p>
+                        <p><strong>Status:</strong> <span class="status-active">Active</span></p>
+                    </div>
+                </div>
+
+                <div class="billing-card">
+                    <h3>Billing History</h3>
+                    <table class="billing-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>May 4, 2026</td>
+                                <td>Professional Plan - Monthly</td>
+                                <td>$29.00</td>
+                                <td><span class="status-paid">Paid</span></td>
+                            </tr>
+                            <tr>
+                                <td>April 4, 2026</td>
+                                <td>Professional Plan - Monthly</td>
+                                <td>$29.00</td>
+                                <td><span class="status-paid">Paid</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="billing-card">
+                    <h3>Upgrade or Change Plan</h3>
+                    <p>Contact our sales team to upgrade your plan or discuss custom options.</p>
+                    <button class="contact-btn">📧 Contact Sales</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; 2026 ResumeAI. All rights reserved.</p>
+    </div>
+</footer>
+
+<script>
+    // Tab switching functionality
+    const menuItems = document.querySelectorAll('.settings-menu-item');
+    const tabs = document.querySelectorAll('.settings-tab');
+
+    menuItems.forEach(item => {
+        item.addEventListener('click', () => {
+            // Remove active class from all items and tabs
+            menuItems.forEach(i => i.classList.remove('active'));
+            tabs.forEach(t => t.classList.remove('active'));
+
+            // Add active class to clicked item and corresponding tab
+            item.classList.add('active');
+            const tabId = item.getAttribute('data-tab') + '-tab';
+            document.getElementById(tabId).classList.add('active');
+        });
+    });
+</script>
+
+</body>
+</html>

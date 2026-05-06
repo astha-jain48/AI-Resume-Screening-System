@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Screening Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h2>AI Resume Screening</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('dashboard') }}">Dashboard</a></li>
+                <li><a href="{{ url_for('screening') }}">Screen Resume</a></li>
+                <li><a href="{{ url_for('insights') }}">Insights</a></li>
+                <li><a href="{{ url_for('reports') }}">Reports</a></li>
+                <li><a href="{{ url_for('job_builder') }}">JD Builder</a></li>
+                <li><a href="{{ url_for('candidate_pool') }}">Talent Pool</a></li>
+                <li><a href="{{ url_for('parser') }}">Parser</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="{{ url_for('settings') }}" class="nav-btn">Settings</a>
+                <a href="{{ url_for('logout') }}" class="nav-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Analysis Results</h1>
+        
+        {% if category and score is not none %}
+        <div class="result-card">
+            <h2>🎯 Category: {{ category }}</h2>
+            
+            <div class="score-section">
+                <h3>📊 Match Score: {{ "%.2f"|format(score * 100) }}%</h3>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: {{ score * 100 }}%;"></div>
+                </div>
+            </div>
+            
+            <div class="skills-section">
+                <div class="matched-skills">
+                    <h3>✔ Skills Matched</h3>
+                    <ul>
+                        {% if matched_skills %}
+                            {% for skill in matched_skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        {% else %}
+                            <li>No matched skills found.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+                
+                <div class="missing-skills">
+                    <h3>❌ Missing Skills</h3>
+                    <ul>
+                        {% if missing_skills %}
+                            {% for skill in missing_skills %}
+                            <li>{{ skill }}</li>
+                            {% endfor %}
+                        {% else %}
+                            <li>No missing skills detected.</li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="result-card">
+            <h2>No results available yet</h2>
+            <p>Please screen a resume first from the home or screening page.</p>
+            <a href="{{ url_for('screening') }}" class="cta-button">Go to Screening</a>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

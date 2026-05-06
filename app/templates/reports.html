@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><h2>🤖 ResumeAI</h2></div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/screening">Screening</a></li>
+                <li><a href="/insights">Insights</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/job-builder">JD Builder</a></li>
+                <li><a href="/candidate-pool">Talent Pool</a></li>
+                <li><a href="/parser">Parser</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="/settings" class="nav-btn">Settings</a>
+                <a href="/logout" class="nav-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <div class="reports-header">
+            <h1>Screening Reports</h1>
+            <a href="{{ url_for('export_reports') }}" class="cta-button">Download CSV</a>
+        </div>
+        <div class="reports-grid">
+            <div class="dashboard-card">
+                <h3>Total Screenings</h3>
+                <p>{{ screenings }}</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>Average Match Score</h3>
+                <p>{{ average_score if average_score is not none else 'N/A' }}%</p>
+            </div>
+            <div class="dashboard-card">
+                <h3>Top Categories</h3>
+                <ul>
+                    {% for category, count in category_counts %}
+                    <li>{{ category }} — {{ count }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="dashboard-card">
+                <h3>Top Missing Skills</h3>
+                <ul>
+                    {% if missing_counts %}
+                        {% for skill, count in missing_counts %}
+                        <li>{{ skill }} — {{ count }}</li>
+                        {% endfor %}
+                    {% else %}
+                        <li>No missing skills data yet.</li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

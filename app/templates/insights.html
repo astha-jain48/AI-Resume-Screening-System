@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><h2>🤖 ResumeAI</h2></div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/screening">Screening</a></li>
+                <li><a href="/insights">Insights</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/job-builder">JD Builder</a></li>
+                <li><a href="/candidate-pool">Talent Pool</a></li>
+                <li><a href="/parser">Parser</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="/settings" class="nav-btn">Settings</a>
+                <a href="/logout" class="nav-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <h1>Candidate Insights</h1>
+        {% if latest %}
+        <div class="insights-grid">
+            <div class="dashboard-card">
+                <h3>Latest Candidate</h3>
+                <p><strong>Job:</strong> {{ latest.jd_title }}</p>
+                <p><strong>Category:</strong> {{ latest.category }}</p>
+                <p><strong>Score:</strong> {{ latest.score }}%</p>
+                <p><strong>Screened at:</strong> {{ latest.timestamp }}</p>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Matched Skills</h3>
+                {% if latest.matched_skills %}
+                    <ul>
+                        {% for skill in latest.matched_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>No matched skills found.</p>
+                {% endif %}
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Missing Skills</h3>
+                {% if latest.missing_skills %}
+                    <ul>
+                        {% for skill in latest.missing_skills %}
+                        <li>{{ skill }}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p>Candidate has all required skills.</p>
+                {% endif %}
+            </div>
+        </div>
+        <div class="dashboard-card">
+            <h3>Actionable Recommendation</h3>
+            <p>Focus on improving these missing areas:</p>
+            {% if latest.missing_skills %}
+                <ul>
+                    {% for skill in latest.missing_skills[:5] %}
+                    <li>Add or emphasize <strong>{{ skill }}</strong> in the resume.</li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p>This candidate looks strong and ready for the role.</p>
+            {% endif %}
+        </div>
+        {% else %}
+        <div class="dashboard-card">
+            <h3>No screening data yet</h3>
+            <p>Run a resume screening first to see candidate insights.</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

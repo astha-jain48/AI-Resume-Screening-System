@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome to ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2>🤖 ResumeAI</h2>
+        </div>
+    </div>
+</nav>
+
+<!-- Welcome Section -->
+<section class="welcome-section">
+    <div class="welcome-container">
+        <div class="welcome-card">
+            <div class="welcome-icon">👋</div>
+            <h1>Welcome to ResumeAI!</h1>
+            <p>{{ user_name }}, let's set up your account to get started.</p>
+
+            <div class="welcome-steps">
+                <div class="welcome-step completed">
+                    <div class="step-icon">✓</div>
+                    <div class="step-text">
+                        <h3>Account Created</h3>
+                        <p>Your account has been set up successfully</p>
+                    </div>
+                </div>
+
+                <div class="welcome-step active">
+                    <div class="step-icon">2</div>
+                    <div class="step-text">
+                        <h3>Complete Your Profile</h3>
+                        <p>Add your company details for better recommendations</p>
+                    </div>
+                </div>
+
+                <div class="welcome-step">
+                    <div class="step-icon">3</div>
+                    <div class="step-text">
+                        <h3>Start Screening</h3>
+                        <p>Begin analyzing resumes instantly</p>
+                    </div>
+                </div>
+            </div>
+
+            <form method="POST" class="welcome-form">
+                <div class="form-group">
+                    <label for="job-title">Job Title</label>
+                    <input type="text" id="job-title" name="job_title" placeholder="e.g., HR Manager, Recruiter">
+                </div>
+
+                <div class="form-group">
+                    <label for="department">Department</label>
+                    <select id="department" name="department">
+                        <option value="">Select a department</option>
+                        <option value="hr">Human Resources</option>
+                        <option value="tech">Technology</option>
+                        <option value="finance">Finance</option>
+                        <option value="sales">Sales</option>
+                        <option value="marketing">Marketing</option>
+                        <option value="operations">Operations</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="industry">Industry</label>
+                    <select id="industry" name="industry">
+                        <option value="">Select an industry</option>
+                        <option value="tech">Technology</option>
+                        <option value="finance">Finance</option>
+                        <option value="healthcare">Healthcare</option>
+                        <option value="retail">Retail</option>
+                        <option value="manufacturing">Manufacturing</option>
+                        <option value="education">Education</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="team-size">Team Size</label>
+                    <select id="team-size" name="team_size">
+                        <option value="">Select team size</option>
+                        <option value="1-10">1-10 people</option>
+                        <option value="11-50">11-50 people</option>
+                        <option value="51-200">51-200 people</option>
+                        <option value="201+">201+ people</option>
+                    </select>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Complete Setup</button>
+                    <a href="/screening" class="btn-secondary">Skip for Now</a>
+                </div>
+            </form>
+
+            <div class="welcome-benefits">
+                <h3>Why complete your profile?</h3>
+                <ul>
+                    <li>✓ Get personalized job recommendations</li>
+                    <li>✓ Better candidate matching</li>
+                    <li>✓ AI-powered insights for your team</li>
+                    <li>✓ Save your preferences for future screening</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+        <p>&copy; 2026 ResumeAI. All rights reserved.</p>
+    </div>
+</footer>
+
+</body>
+</html>

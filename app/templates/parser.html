@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Parser - ResumeAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo"><h2>🤖 ResumeAI</h2></div>
+            <ul class="nav-links">
+                <li><a href="/dashboard">Dashboard</a></li>
+                <li><a href="/screening">Screening</a></li>
+                <li><a href="/insights">Insights</a></li>
+                <li><a href="/reports">Reports</a></li>
+                <li><a href="/job-builder">JD Builder</a></li>
+                <li><a href="/candidate-pool">Talent Pool</a></li>
+                <li><a href="/parser">Parser</a></li>
+            </ul>
+            <div class="nav-right">
+                <a href="/settings" class="nav-btn">Settings</a>
+                <a href="/logout" class="nav-btn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container dashboard-container">
+        <h1>Resume Parser</h1>
+        <p>Upload a resume and extract skills automatically.</p>
+
+        <div class="dashboard-card">
+            <form method="POST" enctype="multipart/form-data" class="template-form">
+                <div class="form-group">
+                    <label for="resume-file">Upload Resume</label>
+                    <input type="file" id="resume-file" name="resume_file" accept=".pdf" required>
+                </div>
+                <button type="submit" class="submit-btn">Parse Resume</button>
+            </form>
+        </div>
+
+        {% if parsed_text %}
+        <div class="dashboard-card">
+            <h3>Extracted Skills</h3>
+            {% if extracted_skills %}
+            <ul>
+                {% for skill in extracted_skills %}
+                <li>{{ skill }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p>No common skills were found in this resume.</p>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-card">
+            <h3>Parsed Resume Text</h3>
+            <pre class="parsed-text">{{ parsed_text }}</pre>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
